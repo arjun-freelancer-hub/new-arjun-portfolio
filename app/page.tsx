@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Check, Command, Globe2, Network, Sparkles } from "lucide-react";
 import { site } from "@/data/site";
