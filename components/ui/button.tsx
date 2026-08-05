@@ -1,0 +1,5 @@
+import type React from "react";
+import { cn } from "@/lib/utils";
+const variants = { primary: "bg-foreground text-background hover:scale-[1.02] focus-visible:outline-foreground", secondary: "border border-border bg-background/40 text-foreground hover:bg-muted focus-visible:outline-foreground", ghost: "hover:bg-muted" };
+type Props = (React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof variants; asChild?: false }) | (React.AnchorHTMLAttributes<HTMLAnchorElement> & { variant?: keyof typeof variants; asChild: true });
+export function Button({ className, variant = "primary", asChild, ...props }: Props) { const classes = cn("group inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-medium transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50", variants[variant], className); if (asChild) return <a className={classes} {...props as React.AnchorHTMLAttributes<HTMLAnchorElement>} />; return <button className={classes} {...props as React.ButtonHTMLAttributes<HTMLButtonElement>} />; }
